@@ -374,8 +374,16 @@ async function startOnboarding() {
 }
 
 async function saveProfile() {
-  const res = await post("/profiles", { ...profile, language: lang });
-  pid = res.id; localStorage.setItem("ss_pid", pid); lastAlert = 0;
+  try {
+    const res = await post("/profiles", { ...profile, language: lang });
+    pid = res.id;
+  } catch (e) {
+    console.warn("Could not save profile to backend:", e);
+    pid = pid || "local-" + Date.now();
+  }
+  localStorage.setItem("ss_pid", pid);
+  localStorage.setItem("ss_profile", JSON.stringify(profile));
+  lastAlert = 0;
   profile = { ...profile, id: pid };
   await loadResults();
 }
@@ -401,12 +409,36 @@ $("typed").addEventListener("keydown", (e) => e.key === "Enter" && finishAnswer(
 // ---------- results ----------
 let current = [];
 async function loadResults(quiet = false) {
-  if (!pid) return show("screen-lang");
+  if (!pid && !profile.name) {
+    const cached = localStorage.getItem("ss_profile");
+    if (cached) {
+      try { profile = JSON.parse(cached); pid = profile.id || localStorage.getItem("ss_pid"); } catch (e) {}
+    }
+  }
+  if (!pid && !profile.name) return show("screen-lang");
+
+  if (pid) {
+    try {
+      const saved = await api("/profiles/" + pid);
+      profile = saved;
+      if (!lastAlert) lastAlert = saved.alerts.length;
+    } catch (e) {
+      if (profile.name) {
+        try { await post("/profiles", { ...profile, language: lang }); } catch (err) {}
+      }
+    }
+  }
+
   try {
-    const saved = await api("/profiles/" + pid);
-    profile = saved; if (!lastAlert) lastAlert = saved.alerts.length; // do not replay old alerts after a reload
-  } catch (e) { localStorage.removeItem("ss_pid"); pid = null; return show("screen-lang"); }
-  current = await api("/profiles/" + pid + "/matches");
+    current = await api("/profiles/" + pid + "/matches");
+  } catch (e) {
+    try {
+      current = await post("/matches", { ...profile, language: lang });
+    } catch (err) {
+      current = [];
+    }
+  }
+
   $("results-title").textContent = L.resultsTitle;
   $("results-sub").textContent = current.length ? L.resultsSub(current.length, profile.name || "") : L.none;
   $("cards").innerHTML = "";

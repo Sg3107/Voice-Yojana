@@ -101,52 +101,71 @@ class ExtractIn(BaseModel):
     text: str
 
 
+PROFILES_CACHE = {}
+
 # ---------- endpoints ----------
 @app.get("/api/status")
+@app.get("/status")
 def status():
     return {"ok": True, "llm_enabled": bool(os.getenv("ANTHROPIC_API_KEY")), "schemes": len(get_schemes())}
 
 
 @app.get("/api/schemes")
+@app.get("/schemes")
 def list_schemes():
     return get_schemes()
 
 
 @app.post("/api/parse")
+@app.post("/parse")
 def parse(body: ParseIn):
     value, ok = parse_field(body.field, body.text)
     return {"value": value, "ok": ok}
 
 
 @app.post("/api/profiles")
+@app.post("/profiles")
 def create_profile(body: ProfileIn):
     pid = uuid.uuid4().hex[:10]
     with LOCK:
         profiles = load(PROFILES_FILE, {})
-        profiles[pid] = {**body.model_dump(), "id": pid, "alerts": []}
+        data = {**body.model_dump(), "id": pid, "alerts": []}
+        profiles[pid] = data
+        PROFILES_CACHE[pid] = data
         save(PROFILES_FILE, profiles)
     return {"id": pid}
 
 
 @app.get("/api/profiles/{pid}")
+@app.get("/profiles/{pid}")
 def get_profile(pid: str):
-    profile = load(PROFILES_FILE, {}).get(pid)
+    profile = PROFILES_CACHE.get(pid) or load(PROFILES_FILE, {}).get(pid)
     if not profile:
         raise HTTPException(404, "Profile not found")
     return profile
 
 
 @app.get("/api/profiles/{pid}/matches")
+@app.get("/profiles/{pid}/matches")
 def matches(pid: str):
-    profile = load(PROFILES_FILE, {}).get(pid)
+    profile = PROFILES_CACHE.get(pid) or load(PROFILES_FILE, {}).get(pid)
     if not profile:
         raise HTTPException(404, "Profile not found")
     return match_all(get_schemes(), profile)
 
 
+@app.post("/api/matches")
+@app.post("/matches")
+def match_direct(body: ProfileIn):
+    """Stateless matching endpoint: evaluate schemes directly without needing prior profile save."""
+    return match_all(get_schemes(), body.model_dump())
+
+
 @app.delete("/api/profiles/{pid}")
+@app.delete("/profiles/{pid}")
 def delete_profile(pid: str):
     with LOCK:
+        PROFILES_CACHE.pop(pid, None)
         profiles = load(PROFILES_FILE, {})
         profiles.pop(pid, None)
         save(PROFILES_FILE, profiles)
@@ -154,15 +173,17 @@ def delete_profile(pid: str):
 
 
 @app.get("/api/alerts/{pid}")
+@app.get("/alerts/{pid}")
 def alerts(pid: str, after: int = 0):
     """Frontend polls this. Returns alerts with index > after."""
-    profile = load(PROFILES_FILE, {}).get(pid)
+    profile = PROFILES_CACHE.get(pid) or load(PROFILES_FILE, {}).get(pid)
     if not profile:
         raise HTTPException(404, "Profile not found")
     return [a for a in profile["alerts"] if a["index"] > after]
 
 
 @app.post("/api/schemes")
+@app.post("/schemes")
 def add_scheme(body: SchemeIn):
     """Admin: add a new scheme and alert every saved profile that qualifies."""
     sid = "new-" + uuid.uuid4().hex[:6]
@@ -189,11 +210,13 @@ def add_scheme(body: SchemeIn):
 
 
 @app.post("/api/reset")
+@app.post("/reset")
 def reset():
     """Demo helper: remove admin-added schemes and all alerts."""
     with LOCK:
         SCHEMES_FILE.unlink(missing_ok=True)
         (Path("/tmp") / "schemes.json").unlink(missing_ok=True)
+        PROFILES_CACHE.clear()
         profiles = load(PROFILES_FILE, {})
         for p in profiles.values():
             p["alerts"] = []
@@ -254,6 +277,7 @@ def extract_llm(text: str) -> dict:
 
 
 @app.post("/api/extract")
+@app.post("/extract")
 def extract(body: ExtractIn):
     if os.getenv("ANTHROPIC_API_KEY"):
         try:
