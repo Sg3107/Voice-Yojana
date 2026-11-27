@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VoiceYojana </title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;800&family=Noto+Sans+Telugu:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="#" id="brand">VoiceYojana <span id="brand-local"></span></a>
+  <nav>
+    <button class="chip" id="btn-demo">Demo: Lakshmi</button>
+    <a class="chip" href="#admin">Admin</a>
+  </nav>
+</header>
+
+<!-- Global spoken alert -->
+<div id="alert" class="alert" hidden role="alert">
+  <p id="alert-text"></p>
+  <p class="hint" id="alert-hint"></p>
+  <div class="row">
+    <button class="btn" id="alert-yes"></button>
+    <button class="btn ghost" id="alert-no"></button>
+  </div>
+</div>
+
+<main>
+  <section id="screen-lang" class="screen">
+    <h1>Schemes you qualify for.<br>Told to you, in your language.</h1>
+    <p class="lead" id="tagline">Tap your language to begin</p>
+    <div class="lang-grid">
+      <button class="lang" data-lang="hi">हिन्दी</button>
+      <button class="lang" data-lang="te">తెలుగు</button>
+      <button class="lang" data-lang="en">English</button>
+    </div>
+  </section>
+
+  <section id="screen-consent" class="screen" hidden>
+    <h2 id="consent-title"></h2>
+    <p class="lead" id="consent-text"></p>
+    <div class="row">
+      <button class="btn" id="consent-yes"></button>
+      <button class="btn ghost" id="consent-listen"></button>
+    </div>
+  </section>
+
+  <section id="screen-talk" class="screen" hidden>
+    <div class="stage">
+      <button id="orb" class="orb idle" aria-label="Speak">
+        <span class="ring r1"></span><span class="ring r2"></span><span class="ring r3"></span>
+        <svg viewBox="0 0 24 24" width="44" height="44" aria-hidden="true"><path fill="currentColor" d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V22h2v-3.1A7 7 0 0 0 19 12h-2Z"/></svg>
+      </button>
+      <p id="orb-state" class="orb-state"></p>
+      <p id="question" class="question"></p>
+      <p id="heard" class="heard"></p>
+      <div class="typed">
+        <input id="typed" type="text" autocomplete="off">
+        <button class="btn small" id="typed-send"></button>
+      </div>
+      <p class="hint" id="mic-warning" hidden></p>
+    </div>
+    <dl id="profile-card" class="profile"></dl>
+  </section>
+
+  <section id="screen-results" class="screen" hidden>
+    <h2 id="results-title"></h2>
+    <p class="lead" id="results-sub"></p>
+    <div id="cards"></div>
+    <div class="row">
+      <button class="btn ghost small" id="btn-redo"></button>
+      <button class="btn ghost small" id="btn-delete"></button>
+    </div>
+  </section>
+
+  <section id="screen-guide" class="screen" hidden>
+    <button class="chip" id="guide-back"></button>
+    <h2 id="guide-title"></h2>
+    <p class="lead" id="guide-how"></p>
+    <h3 id="guide-docs-title"></h3>
+    <ul id="guide-docs" class="docs"></ul>
+    <p id="guide-missing" class="missing"></p>
+    <p class="warn" id="guide-warn"></p>
+    <div class="row">
+      <button class="btn" id="guide-listen"></button>
+      <a class="btn ghost" id="guide-link" target="_blank" rel="noopener"></a>
+    </div>
+  </section>
+
+  <section id="screen-admin" class="screen" hidden>
+    <h2>Admin: add a new scheme</h2>
+    <p class="hint" id="llm-status"></p>
+    <label>Paste scheme text (optional)
+      <textarea id="ad-text" rows="4" placeholder="Paste a notice or description. Rules are extracted for you to review."></textarea>
+    </label>
+    <button class="btn ghost small" id="ad-extract">Extract rules</button>
+    <p class="hint" id="ad-note"></p>
+    <div class="form">
+      <label>Scheme name <input id="ad-name" placeholder="Free Sewing Machine Scheme"></label>
+      <label>Benefit <input id="ad-benefit" placeholder="A free sewing machine for women tailors"></label>
+      <label>Gender <select id="ad-gender"><option value="">Any</option><option value="female">Female</option><option value="male">Male</option></select></label>
+      <label>Minimum age <input id="ad-agemin" type="number"></label>
+      <label>Maximum age <input id="ad-agemax" type="number"></label>
+      <label>Maximum yearly income (Rs) <input id="ad-income" type="number"></label>
+      <label>Occupations (comma separated: farmer, artisan, vendor, business, laborer) <input id="ad-occ" placeholder="artisan"></label>
+      <label>States (comma separated, blank = all) <input id="ad-states"></label>
+      <label>Deadline <input id="ad-deadline" type="date"></label>
+    </div>
+    <div class="row">
+      <button class="btn" id="ad-add">Add scheme and alert matching users</button>
+      <button class="btn ghost small" id="ad-reset">Reset demo</button>
+    </div>
+    <p class="hint" id="ad-result"></p>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

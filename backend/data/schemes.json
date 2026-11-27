@@ -1,0 +1,447 @@
+[
+  {
+    "id": "pm-kisan",
+    "level": "central",
+    "verified": false,
+    "last_updated": "2026-11-27",
+    "name": {
+      "en": "PM-KISAN",
+      "hi": "पीएम-किसान",
+      "te": "పీఎం-కిసాన్"
+    },
+    "benefit": {
+      "en": "Rs 6,000 a year in three instalments for farmer families who own cultivable land.",
+      "hi": "खेती योग्य जमीन वाले किसान परिवारों को साल में 6,000 रुपये, तीन किस्तों में।",
+      "te": "సాగు భూమి ఉన్న రైతు కుటుంబాలకు ఏడాదికి రూ.6,000, మూడు విడతల్లో."
+    },
+    "rules": {
+      "occupations": [
+        "farmer"
+      ],
+      "land_min": 0.01
+    },
+    "documents": [
+      "Aadhaar card",
+      "Land ownership record",
+      "Bank passbook"
+    ],
+    "how_to_apply": {
+      "en": "Register at the PM-KISAN portal or at a Common Service Centre (CSC).",
+      "hi": "पीएम-किसान पोर्टल पर या कॉमन सर्विस सेंटर (सीएससी) पर पंजीकरण कराएँ।",
+      "te": "పీఎం-కిసాన్ పోర్టల్‌లో లేదా కామన్ సర్వీస్ సెంటర్ (సీఎస్‌సీ)లో నమోదు చేసుకోండి."
+    },
+    "deadline": null,
+    "official_link": "https://pmkisan.gov.in"
+  },
+  {
+    "id": "pmfby",
+    "level": "central",
+    "verified": false,
+    "last_updated": "2026-11-27",
+    "name": {
+      "en": "PM Fasal Bima Yojana",
+      "hi": "प्रधानमंत्री फसल बीमा योजना",
+      "te": "ప్రధానమంత్రి ఫసల్ బీమా యోజన"
+    },
+    "benefit": {
+      "en": "Crop insurance that covers losses from drought, flood, pests and bad weather.",
+      "hi": "सूखा, बाढ़, कीट और खराब मौसम से फसल के नुकसान पर बीमा।",
+      "te": "కరవు, వరదలు, చీడపీడలు, వాతావరణ నష్టాలకు పంట బీమా."
+    },
+    "rules": {
+      "occupations": [
+        "farmer"
+      ]
+    },
+    "documents": [
+      "Aadhaar card",
+      "Land or tenancy record",
+      "Bank passbook",
+      "Sowing certificate"
+    ],
+    "how_to_apply": {
+      "en": "Apply through your bank, a CSC, or the crop insurance portal before the season cut-off.",
+      "hi": "सीज़न की अंतिम तारीख़ से पहले अपने बैंक, सीएससी या फसल बीमा पोर्टल के ज़रिए आवेदन करें।",
+      "te": "సీజన్ చివరి తేదీకి ముందు మీ బ్యాంకు, సీఎస్‌సీ లేదా పంట బీమా పోర్టల్ ద్వారా దరఖాస్తు చేయండి."
+    },
+    "deadline": null,
+    "official_link": "https://pmfby.gov.in"
+  },
+  {
+    "id": "pmjay",
+    "level": "central",
+    "verified": false,
+    "last_updated": "2026-11-27",
+    "name": {
+      "en": "Ayushman Bharat PM-JAY",
+      "hi": "आयुष्मान भारत पीएम-जय",
+      "te": "ఆయుష్మాన్ భారత్ పీఎం-జేఏవై"
+    },
+    "benefit": {
+      "en": "Health cover of Rs 5 lakh per family per year for hospital treatment.",
+      "hi": "अस्पताल के इलाज के लिए प्रति परिवार प्रति वर्ष 5 लाख रुपये तक का स्वास्थ्य कवर।",
+      "te": "ఆసుపత్రి చికిత్సకు కుటుంబానికి ఏడాదికి రూ.5 లక్షల ఆరోగ్య రక్షణ."
+    },
+    "rules": {
+      "income_max": 250000
+    },
+    "documents": [
+      "Aadhaar card",
+      "Ration card",
+      "Family details"
+    ],
+    "how_to_apply": {
+      "en": "Check your name on the PM-JAY list at a CSC or empanelled hospital and get your Ayushman card made.",
+      "hi": "सीएससी या सूचीबद्ध अस्पताल में पीएम-जय सूची में अपना नाम देखें और आयुष्मान कार्ड बनवाएँ।",
+      "te": "సీఎస్‌సీ లేదా ఎంపానెల్ ఆసుపత్రిలో పీఎం-జేఏవై జాబితాలో మీ పేరు చూసుకుని ఆయుష్మాన్ కార్డు చేయించుకోండి."
+    },
+    "deadline": null,
+    "official_link": "https://pmjay.gov.in"
+  },
+  {
+    "id": "vay-vandana",
+    "level": "central",
+    "verified": false,
+    "last_updated": "2026-11-27",
+    "name": {
+      "en": "Ayushman Vay Vandana (70+)",
+      "hi": "आयुष्मान वय वंदना (70+)",
+      "te": "ఆయుష్మాన్ వయ వందన (70+)"
+    },
+    "benefit": {
+      "en": "Free health cover for senior citizens aged 70 and above, regardless of income.",
+      "hi": "70 वर्ष और उससे अधिक उम्र के बुजुर्गों के लिए आय की परवाह किए बिना मुफ्त स्वास्थ्य कवर।",
+      "te": "70 ఏళ్లు పైబడిన వృద్ధులకు ఆదాయంతో సంబంధం లేకుండా ఉచిత ఆరోగ్య రక్షణ."
+    },
+    "rules": {
+      "age_min": 70
+    },
+    "documents": [
+      "Aadhaar card",
+      "Age proof"
+    ],
+    "how_to_apply": {
+      "en": "Enrol on the Ayushman Bharat portal or at a CSC with your Aadhaar.",
+      "hi": "आधार के साथ आयुष्मान भारत पोर्टल पर या सीएससी में नामांकन कराएँ।",
+      "te": "ఆధార్‌తో ఆయుష్మాన్ భారత్ పోర్టల్‌లో లేదా సీఎస్‌సీలో నమోదు చేసుకోండి."
+    },
+    "deadline": null,
+    "official_link": "https://pmjay.gov.in"
+  },
+  {
+    "id": "pm-vishwakarma",
+    "level": "central",
+    "verified": false,
+    "last_updated": "2026-11-27",
+    "name": {
+      "en": "PM Vishwakarma",
+      "hi": "पीएम विश्वकर्मा",
+      "te": "పీఎం విశ్వకర్మ"
+    },
+    "benefit": {
+      "en": "Skill training, a Rs 15,000 toolkit voucher and low-interest loans for traditional artisans such as tailors, carpenters and potters.",
+      "hi": "दर्जी, बढ़ई, कुम्हार जैसे पारंपरिक कारीगरों के लिए प्रशिक्षण, 15,000 रुपये का टूलकिट वाउचर और कम ब्याज पर ऋण।",
+      "te": "టైలర్లు, వడ్రంగులు, కుమ్మరులు వంటి సంప్రదాయ కళాకారులకు శిక్షణ, రూ.15,000 టూల్‌కిట్ వోచర్, తక్కువ వడ్డీ రుణాలు."
+    },
+    "rules": {
+      "occupations": [
+        "artisan"
+      ],
+      "age_min": 18
+    },
+    "documents": [
+      "Aadhaar card",
+      "Mobile number linked to Aadhaar",
+      "Bank passbook",
+      "Proof of trade"
+    ],
+    "how_to_apply": {
+      "en": "Register at a CSC with biometric verification, then complete verification by the local body.",
+      "hi": "सीएससी पर बायोमेट्रिक सत्यापन के साथ पंजीकरण कराएँ, फिर स्थानीय निकाय से सत्यापन पूरा कराएँ।",
+      "te": "సీఎస్‌సీలో బయోమెట్రిక్ ధృవీకరణతో నమోదు చేసుకోండి, ఆపై స్థానిక సంస్థ ద్వారా ధృవీకరణ పూర్తి చేయండి."
+    },
+    "deadline": null,
+    "official_link": "https://pmvishwakarma.gov.in"
+  },
+  {
+    "id": "widow-pension",
+    "level": "central",
+    "verified": false,
+    "last_updated": "2026-11-27",
+    "name": {
+      "en": "Widow Pension (NSAP)",
+      "hi": "विधवा पेंशन (एनएसएपी)",
+      "te": "వితంతు పింఛను (ఎన్‌ఎస్‌ఏపీ)"
+    },
+    "benefit": {
+      "en": "A monthly pension for widows from low-income families. States add their own top-up.",
+      "hi": "कम आय वाले परिवारों की विधवाओं को मासिक पेंशन। राज्य अपनी ओर से राशि जोड़ते हैं।",
+      "te": "తక్కువ ఆదాయ కుటుంబాల వితంతువులకు నెలవారీ పింఛను. రాష్ట్రాలు అదనంగా చేర్చుతాయి."
+    },
+    "rules": {
+      "widow": true,
+      "gender": "female",
+      "age_min": 40,
+      "age_max": 79,
+      "income_max": 120000
+    },
+    "documents": [
+      "Aadhaar card",
+      "Husband's death certificate",
+      "Income certificate",
+      "Bank passbook"
+    ],
+    "how_to_apply": {
+      "en": "Apply at the Mandal or block office, or through your village secretariat or panchayat.",
+      "hi": "मंडल या ब्लॉक कार्यालय में, या अपने ग्राम सचिवालय या पंचायत के ज़रिए आवेदन करें।",
+      "te": "మండల లేదా బ్లాక్ కార్యాలయంలో, లేదా మీ గ్రామ సచివాలయం లేదా పంచాయతీ ద్వారా దరఖాస్తు చేయండి."
+    },
+    "deadline": null,
+    "official_link": "https://www.myscheme.gov.in"
+  },
+  {
+    "id": "old-age-pension",
+    "level": "central",
+    "verified": false,
+    "last_updated": "2026-11-27",
+    "name": {
+      "en": "Old Age Pension (NSAP)",
+      "hi": "वृद्धावस्था पेंशन (एनएसएपी)",
+      "te": "వృద్ధాప్య పింఛను (ఎన్‌ఎస్‌ఏపీ)"
+    },
+    "benefit": {
+      "en": "A monthly pension for senior citizens from low-income families.",
+      "hi": "कम आय वाले परिवारों के बुजुर्गों को मासिक पेंशन।",
+      "te": "తక్కువ ఆదాయ కుటుంబాల వృద్ధులకు నెలవారీ పింఛను."
+    },
+    "rules": {
+      "age_min": 60,
+      "income_max": 120000
+    },
+    "documents": [
+      "Aadhaar card",
+      "Age proof",
+      "Income certificate",
+      "Bank passbook"
+    ],
+    "how_to_apply": {
+      "en": "Apply at the Mandal or block office, or through your village secretariat or panchayat.",
+      "hi": "मंडल या ब्लॉक कार्यालय में, या अपने ग्राम सचिवालय या पंचायत के ज़रिए आवेदन करें।",
+      "te": "మండల లేదా బ్లాక్ కార్యాలయంలో, లేదా మీ గ్రామ సచివాలయం లేదా పంచాయతీ ద్వారా దరఖాస్తు చేయండి."
+    },
+    "deadline": null,
+    "official_link": "https://www.myscheme.gov.in"
+  },
+  {
+    "id": "disability-pension",
+    "level": "central",
+    "verified": false,
+    "last_updated": "2026-11-27",
+    "name": {
+      "en": "Disability Pension (NSAP)",
+      "hi": "दिव्यांग पेंशन (एनएसएपी)",
+      "te": "దివ్యాంగుల పింఛను (ఎన్‌ఎస్‌ఏపీ)"
+    },
+    "benefit": {
+      "en": "A monthly pension for adults with severe disability from low-income families.",
+      "hi": "कम आय वाले परिवारों के गंभीर दिव्यांग वयस्कों को मासिक पेंशन।",
+      "te": "తక్కువ ఆదాయ కుటుంబాల తీవ్ర వైకల్యం ఉన్న పెద్దలకు నెలవారీ పింఛను."
+    },
+    "rules": {
+      "disability": true,
+      "age_min": 18,
+      "age_max": 79,
+      "income_max": 120000
+    },
+    "documents": [
+      "Aadhaar card",
+      "Disability certificate / UDID",
+      "Income certificate",
+      "Bank passbook"
+    ],
+    "how_to_apply": {
+      "en": "Get a disability certificate or UDID card, then apply at the Mandal or block office.",
+      "hi": "दिव्यांगता प्रमाणपत्र या यूडीआईडी कार्ड बनवाएँ, फिर मंडल या ब्लॉक कार्यालय में आवेदन करें।",
+      "te": "వైకల్య ధృవపత్రం లేదా యూడీఐడీ కార్డు పొంది, ఆపై మండల లేదా బ్లాక్ కార్యాలయంలో దరఖాస్తు చేయండి."
+    },
+    "deadline": null,
+    "official_link": "https://www.myscheme.gov.in"
+  },
+  {
+    "id": "mudra",
+    "level": "central",
+    "verified": false,
+    "last_updated": "2026-11-27",
+    "name": {
+      "en": "PM Mudra Yojana",
+      "hi": "पीएम मुद्रा योजना",
+      "te": "పీఎం ముద్ర యోజన"
+    },
+    "benefit": {
+      "en": "Collateral-free loans for small shops, workshops and micro businesses.",
+      "hi": "छोटी दुकानों, कार्यशालाओं और सूक्ष्म व्यवसायों के लिए बिना गारंटी ऋण।",
+      "te": "చిన్న దుకాణాలు, వర్క్‌షాపులు, సూక్ష్మ వ్యాపారాలకు పూచీకత్తు లేని రుణాలు."
+    },
+    "rules": {
+      "occupations": [
+        "business",
+        "artisan",
+        "vendor"
+      ],
+      "age_min": 18
+    },
+    "documents": [
+      "Aadhaar card",
+      "PAN card (if available)",
+      "Business details",
+      "Bank statement"
+    ],
+    "how_to_apply": {
+      "en": "Apply at any bank, microfinance institution, or on the Mudra portal.",
+      "hi": "किसी भी बैंक, माइक्रोफाइनेंस संस्था या मुद्रा पोर्टल पर आवेदन करें।",
+      "te": "ఏదైనా బ్యాంకు, మైక్రోఫైనాన్స్ సంస్థ లేదా ముద్ర పోర్టల్‌లో దరఖాస్తు చేయండి."
+    },
+    "deadline": null,
+    "official_link": "https://www.mudra.org.in"
+  },
+  {
+    "id": "pm-svanidhi",
+    "level": "central",
+    "verified": false,
+    "last_updated": "2026-11-27",
+    "name": {
+      "en": "PM SVANidhi",
+      "hi": "पीएम स्वनिधि",
+      "te": "పీఎం స్వనిధి"
+    },
+    "benefit": {
+      "en": "Working-capital loans for street vendors, with a bonus for repaying on time.",
+      "hi": "रेहड़ी-पटरी वालों के लिए कार्यशील पूंजी ऋण, समय पर चुकाने पर प्रोत्साहन।",
+      "te": "వీధి వ్యాపారులకు పని మూలధన రుణం, సకాలంలో చెల్లిస్తే ప్రోత్సాహకం."
+    },
+    "rules": {
+      "occupations": [
+        "vendor"
+      ]
+    },
+    "documents": [
+      "Aadhaar card",
+      "Vendor certificate or letter of recommendation",
+      "Bank passbook"
+    ],
+    "how_to_apply": {
+      "en": "Apply on the PM SVANidhi portal or through your urban local body.",
+      "hi": "पीएम स्वनिधि पोर्टल पर या अपने शहरी स्थानीय निकाय के ज़रिए आवेदन करें।",
+      "te": "పీఎం స్వనిధి పోర్టల్‌లో లేదా మీ పట్టణ స్థానిక సంస్థ ద్వారా దరఖాస్తు చేయండి."
+    },
+    "deadline": null,
+    "official_link": "https://pmsvanidhi.mohua.gov.in"
+  },
+  {
+    "id": "pm-sym",
+    "level": "central",
+    "verified": false,
+    "last_updated": "2026-11-27",
+    "name": {
+      "en": "PM Shram Yogi Maandhan",
+      "hi": "पीएम श्रम योगी मानधन",
+      "te": "పీఎం శ్రమ యోగి మాన్‌ధన్"
+    },
+    "benefit": {
+      "en": "A pension of Rs 3,000 a month after age 60 for unorganised workers who contribute a small monthly amount.",
+      "hi": "असंगठित श्रमिकों को 60 साल के बाद 3,000 रुपये मासिक पेंशन, छोटा मासिक अंशदान देने पर।",
+      "te": "అసంఘటిత కార్మికులు చిన్న నెలవారీ మొత్తం చెల్లిస్తే 60 ఏళ్ల తర్వాత నెలకు రూ.3,000 పింఛను."
+    },
+    "rules": {
+      "occupations": [
+        "laborer",
+        "artisan",
+        "vendor"
+      ],
+      "age_min": 18,
+      "age_max": 40,
+      "income_max": 180000
+    },
+    "documents": [
+      "Aadhaar card",
+      "Savings bank account",
+      "Mobile number"
+    ],
+    "how_to_apply": {
+      "en": "Enrol at a CSC with your Aadhaar and bank details.",
+      "hi": "आधार और बैंक विवरण के साथ सीएससी में नामांकन कराएँ।",
+      "te": "ఆధార్, బ్యాంకు వివరాలతో సీఎస్‌సీలో నమోదు చేసుకోండి."
+    },
+    "deadline": null,
+    "official_link": "https://maandhan.in"
+  },
+  {
+    "id": "ujjwala",
+    "level": "central",
+    "verified": false,
+    "last_updated": "2026-11-27",
+    "name": {
+      "en": "PM Ujjwala Yojana",
+      "hi": "पीएम उज्ज्वला योजना",
+      "te": "పీఎం ఉజ్వల యోజన"
+    },
+    "benefit": {
+      "en": "A free LPG gas connection for women from low-income households.",
+      "hi": "कम आय वाले परिवारों की महिलाओं के लिए मुफ्त एलपीजी गैस कनेक्शन।",
+      "te": "తక్కువ ఆదాయ కుటుంబాల మహిళలకు ఉచిత ఎల్‌పీజీ గ్యాస్ కనెక్షన్."
+    },
+    "rules": {
+      "gender": "female",
+      "age_min": 18,
+      "income_max": 200000
+    },
+    "documents": [
+      "Aadhaar card",
+      "Ration card",
+      "Bank passbook",
+      "Passport-size photo"
+    ],
+    "how_to_apply": {
+      "en": "Apply at your nearest LPG distributor or on the Ujjwala portal.",
+      "hi": "अपने नज़दीकी एलपीजी वितरक के पास या उज्ज्वला पोर्टल पर आवेदन करें।",
+      "te": "మీ సమీప ఎల్‌పీజీ డీలర్ వద్ద లేదా ఉజ్వల పోర్టల్‌లో దరఖాస్తు చేయండి."
+    },
+    "deadline": null,
+    "official_link": "https://www.pmuy.gov.in"
+  },
+  {
+    "id": "aasara-sample",
+    "level": "state",
+    "verified": false,
+    "last_updated": "2026-11-27",
+    "name": {
+      "en": "Aasara Pensions (Telangana, sample)",
+      "hi": "आसरा पेंशन (तेलंगाना, नमूना)",
+      "te": "ఆసరా పింఛన్లు (తెలంగాణ, నమూనా)"
+    },
+    "benefit": {
+      "en": "State pension support for elderly, widows and persons with disabilities. Sample entry: confirm current rules with the state.",
+      "hi": "बुजुर्गों, विधवाओं और दिव्यांगों के लिए राज्य पेंशन सहायता। नमूना प्रविष्टि: मौजूदा नियम राज्य से पुष्टि करें।",
+      "te": "వృద్ధులు, వితంతువులు, దివ్యాంగులకు రాష్ట్ర పింఛను సహాయం. నమూనా నమోదు: ప్రస్తుత నిబంధనలు ధృవీకరించుకోండి."
+    },
+    "rules": {
+      "states": [
+        "Telangana"
+      ],
+      "age_min": 57,
+      "income_max": 150000
+    },
+    "documents": [
+      "Aadhaar card",
+      "Age proof",
+      "Income certificate"
+    ],
+    "how_to_apply": {
+      "en": "Contact your Mandal or municipal office for the current process.",
+      "hi": "मौजूदा प्रक्रिया के लिए अपने मंडल या नगरपालिका कार्यालय से संपर्क करें।",
+      "te": "ప్రస్తుత విధానం కోసం మీ మండల లేదా మున్సిపల్ కార్యాలయాన్ని సంప్రదించండి."
+    },
+    "deadline": null,
+    "official_link": "https://www.myscheme.gov.in"
+  }
+]
