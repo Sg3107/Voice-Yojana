@@ -142,6 +142,14 @@ const pick = (obj) => (typeof obj === "string" ? obj : (obj && (obj[lang] || obj
 const setOrb = (state) => {
   $("orb").className = "orb " + state;
   $("orb-state").textContent = { listening: L.listening, speaking: L.speaking, thinking: L.thinking }[state] || L.tap;
+  const sw = $("sound-wave");
+  if (sw) {
+    if (state === "listening" || state === "speaking") {
+      sw.className = "sound-wave active " + state;
+    } else {
+      sw.className = "sound-wave";
+    }
+  }
 };
 
 function stopSpeaking() {
@@ -283,14 +291,32 @@ const questions = () => {
 };
 
 function renderProfile() {
+  const ICONS = {
+    name: "👤", age: "🎂", gender: "⚧", state: "📍", occupation: "💼",
+    land_acres: "🌾", income: "💵", widow: "🕊️", disability: "♿"
+  };
   const rows = Object.keys(L.f).filter((k) => profile[k] !== undefined).map((k) => {
     let v = profile[k];
     if (k === "gender") v = L.gender[v]; else if (k === "occupation") v = L.occ[v];
     else if (k === "widow" || k === "disability") v = L.yn[v];
     else if (k === "income") v = "₹" + Number(v).toLocaleString("en-IN");
-    return `<dt>${L.f[k]}</dt><dd>${v}</dd>`;
+    return `<div class="profile-chip"><span class="chip-label">${ICONS[k] || "•"} ${L.f[k]}</span><span class="chip-val">${v}</span></div>`;
   });
   $("profile-card").innerHTML = rows.join("");
+}
+
+function updateProgress(curr, total) {
+  const bar = $("talk-progress");
+  const txt = $("talk-progress-text");
+  if (bar && txt) {
+    const pct = Math.min(100, Math.round((curr / Math.max(total, 1)) * 100));
+    bar.style.width = pct + "%";
+    txt.textContent = {
+      en: `Question ${curr} of ${total}`,
+      hi: `सवाल ${curr} / ${total}`,
+      te: `ప్రశ్న ${curr} / ${total}`
+    }[lang] || `Question ${curr} of ${total}`;
+  }
 }
 
 async function startOnboarding() {
@@ -299,12 +325,15 @@ async function startOnboarding() {
   profile = {}; renderProfile(); show("screen-talk");
   $("mic-warning").hidden = !!SR; $("mic-warning").textContent = L.noMic;
   setOrb("idle");
+  updateProgress(1, 7);
   // Ask in order. The list is recomputed each step because answers change which questions apply.
   const asked = new Set();
   while (true) {
-    const next = questions().find((k) => !asked.has(k));
+    const allQ = questions();
+    const next = allQ.find((k) => !asked.has(k));
     if (!next) break;
     asked.add(next);
+    updateProgress(asked.size, allQ.length);
     if (next !== "land_acres" && profile.occupation !== "farmer") profile.land_acres = 0;
     let ok = false;
     while (!ok) {
@@ -390,12 +419,23 @@ function card(s, i) {
   const el = document.createElement("article");
   el.className = "card" + (s.is_new ? " new" : "");
   const reasons = s.reasons.map((r) => `<li>${L.reason[r.key] ? L.reason[r.key](r.value, L) : ""}</li>`).join("");
-  const dl = s.days_left === null ? `<span>${L.open}</span>` : `<span class="deadline">${L.left(s.days_left)}</span>`;
-  el.innerHTML = `<h3>${pick(s.name)}${s.is_new ? `<span class="badge">${L.newBadge}</span>` : ""}</h3>
-    <p>${pick(s.benefit)}</p><p>${dl}</p>
-    <p class="why">${L.why}</p><ul class="why-list">${reasons}</ul>
-    <div class="row"><button class="btn small" data-a="listen">🔊 ${L.listen}</button>
-    <button class="btn small ghost" data-a="apply">${L.apply}</button></div>`;
+  const dl = s.days_left === null ? `<span class="deadline-pill open">🗓️ ${L.open}</span>` : `<span class="deadline-pill">⏳ ${L.left(s.days_left)}</span>`;
+  el.innerHTML = `
+    <div class="card-top">
+      <div>
+        <h3>${pick(s.name)}${s.is_new ? `<span class="badge" style="margin-left:0.5rem;">${L.newBadge}</span>` : ""}</h3>
+      </div>
+      <div>${dl}</div>
+    </div>
+    <div class="benefit-badge">🎁 <strong>Benefit:</strong> ${pick(s.benefit)}</div>
+    <div class="why-section">
+      <div class="why">${L.why}</div>
+      <ul class="why-list">${reasons}</ul>
+    </div>
+    <div class="row" style="margin: 0.8rem 0 0;">
+      <button class="btn small primary-btn" data-a="apply">${L.apply} →</button>
+      <button class="btn small ghost" data-a="listen">🔊 ${L.listen}</button>
+    </div>`;
   el.querySelector('[data-a="listen"]').onclick = () =>
     speak(`${pick(s.name)}. ${pick(s.benefit)} ${L.why}: ${s.reasons.map((r) => L.reason[r.key] ? L.reason[r.key](r.value, L) : "").join(". ")}`);
   el.querySelector('[data-a="apply"]').onclick = () => openGuide(s);
@@ -419,12 +459,21 @@ function openGuide(s) {
   $("guide-how").textContent = L.how + ": " + pick(s.how_to_apply);
   $("guide-docs-title").textContent = L.docs;
   $("guide-warn").textContent = L.warn;
-  $("guide-link").textContent = L.official; $("guide-link").href = s.official_link;
+  $("guide-link").textContent = L.official + " ↗"; $("guide-link").href = s.official_link;
   $("guide-listen").textContent = "🔊 " + L.listen;
-  $("guide-docs").innerHTML = s.documents.map((d, i) => `<li><label><input type="checkbox" data-d="${i}"> ${docName(d)}</label></li>`).join("");
+  $("guide-docs").innerHTML = s.documents.map((d, i) => `<li><label><input type="checkbox" data-d="${i}"> <span>${docName(d)}</span></label></li>`).join("");
   const refresh = () => {
+    const total = s.documents.length;
+    const have = document.querySelectorAll('#guide-docs input:checked').length;
     const need = s.documents.filter((_, i) => !document.querySelector(`[data-d="${i}"]`).checked);
     $("guide-missing").textContent = need.length ? L.missing(need.map(docName).join(", ")) : L.allDocs;
+    const meter = $("docs-meter-bar");
+    const countTxt = $("docs-count-text");
+    if (meter && countTxt) {
+      const pct = total ? Math.round((have / total) * 100) : 100;
+      meter.style.width = pct + "%";
+      countTxt.textContent = `${have} of ${total} documents checked (${pct}%)`;
+    }
   };
   $("guide-docs").onchange = refresh; refresh();
   $("guide-listen").onclick = () => speak(`${pick(s.name)}. ${L.how}: ${pick(s.how_to_apply)}. ${L.docs}: ${s.documents.map(docName).join(", ")}. ${L.warn}`);
