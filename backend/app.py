@@ -13,7 +13,7 @@ from datetime import date, datetime
 from pathlib import Path
 from typing import Optional
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
@@ -36,6 +36,20 @@ PROFILES_FILE = RUNTIME / "profiles.json"
 LOCK = threading.Lock()
 
 app = FastAPI(title="VoiceYojana", redirect_slashes=False)
+
+
+@app.middleware("http")
+async def vercel_path_fixer(request: Request, call_next):
+    path_param = request.query_params.get("path")
+    if path_param:
+        clean = path_param.lstrip("/")
+        request.scope["path"] = "/api/" + clean
+    elif request.scope["path"] in ("/api/index.py", "/index.py", "/api", "/api/"):
+        matched = request.headers.get("x-matched-path") or request.headers.get("x-forwarded-uri")
+        if matched:
+            request.scope["path"] = matched
+    response = await call_next(request)
+    return response
 
 
 # ---------- tiny JSON store ----------
