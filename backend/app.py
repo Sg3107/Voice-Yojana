@@ -17,12 +17,20 @@ from fastapi import FastAPI, HTTPException
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
-from .matcher import match_all, evaluate
-from .parser import parse_field, STATES
+try:
+    from .matcher import match_all, evaluate
+    from .parser import parse_field, STATES
+except ImportError:
+    from backend.matcher import match_all, evaluate
+    from backend.parser import parse_field, STATES
 
 BASE = Path(__file__).resolve().parent
-RUNTIME = BASE.parent / "runtime"
-RUNTIME.mkdir(exist_ok=True)
+RUNTIME = Path("/tmp/runtime") if os.getenv("VERCEL") else BASE.parent / "runtime"
+try:
+    RUNTIME.mkdir(exist_ok=True, parents=True)
+except OSError:
+    RUNTIME = Path("/tmp/runtime")
+    RUNTIME.mkdir(exist_ok=True, parents=True)
 SCHEMES_FILE = RUNTIME / "schemes.json"
 PROFILES_FILE = RUNTIME / "profiles.json"
 LOCK = threading.Lock()
@@ -37,11 +45,22 @@ def load(path: Path, default):
             return json.loads(path.read_text(encoding="utf-8"))
         except json.JSONDecodeError:
             pass
+    tmp_path = Path("/tmp") / path.name
+    if tmp_path.exists() and tmp_path != path:
+        try:
+            return json.loads(tmp_path.read_text(encoding="utf-8"))
+        except json.JSONDecodeError:
+            pass
     return default
 
 
 def save(path: Path, data):
-    path.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+    try:
+        path.parent.mkdir(exist_ok=True, parents=True)
+        path.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+    except OSError:
+        tmp_path = Path("/tmp") / path.name
+        tmp_path.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
 def get_schemes() -> list:
@@ -174,6 +193,7 @@ def reset():
     """Demo helper: remove admin-added schemes and all alerts."""
     with LOCK:
         SCHEMES_FILE.unlink(missing_ok=True)
+        (Path("/tmp") / "schemes.json").unlink(missing_ok=True)
         profiles = load(PROFILES_FILE, {})
         for p in profiles.values():
             p["alerts"] = []
