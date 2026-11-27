@@ -35,7 +35,7 @@ SCHEMES_FILE = RUNTIME / "schemes.json"
 PROFILES_FILE = RUNTIME / "profiles.json"
 LOCK = threading.Lock()
 
-app = FastAPI(title="VoiceYojana")
+app = FastAPI(title="VoiceYojana", redirect_slashes=False)
 
 
 # ---------- tiny JSON store ----------
